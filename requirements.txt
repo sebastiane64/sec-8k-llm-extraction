@@ -1,0 +1,10 @@
+# Runtime dependencies for the SEC 8-K extraction notebook
+openai>=1.0.0
+pydantic>=2.0.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+pandas==2.2.3
+requests==2.32.4
+
+# Development / testing
+pytest>=8.0.0

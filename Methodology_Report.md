@@ -2,7 +2,7 @@
 
 Sebastian Esteban | November 4, 2026
 
-GitHub: https://github.com/sebastiane64/LLMAssignment
+GitHub: https://github.com/sebastiane64/sec-8k-llm-extraction
 
 ## Objective and data selection
 
