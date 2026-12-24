@@ -77,7 +77,7 @@ Final dataset: [`results/products.csv`](results/products.csv) · Evidence with s
 
 1. **Run deterministic QA & artifact integrity tests (no API key required):**
    ```bash
-   pip install pydantic pytest
+   pip install pydantic pytest pandas==2.2.3
    pytest -v
    ```
 2. **Reproduce the reviewed output from the recorded run archive:** [`review_results.py`](review_results.py) + [`review_decisions.csv`](review_decisions.csv) deterministically regenerate `results/products.csv` from `raw_results.zip`, guarded by a SHA-256 content hash. *(Note: the large `raw_results.zip` archive is not committed to GitHub; the reviewed outputs and decisions are preserved in `results/` and `review_decisions.csv`.)*
