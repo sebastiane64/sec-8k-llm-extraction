@@ -77,11 +77,19 @@ Final dataset: [`results/products.csv`](results/products.csv) · Evidence with s
 
 1. **Run deterministic QA & artifact integrity tests (no API key required):**
    ```bash
-   pip install pydantic pytest
+   pip install pydantic pytest pandas==2.2.3
    pytest -v
    ```
 2. **Reproduce the reviewed output from the recorded run archive:** [`review_results.py`](review_results.py) + [`review_decisions.csv`](review_decisions.csv) deterministically regenerate `results/products.csv` from `raw_results.zip`, guarded by a SHA-256 content hash. *(Note: the large `raw_results.zip` archive is not committed to GitHub; the reviewed outputs and decisions are preserved in `results/` and `review_decisions.csv`.)*
-3. **Re-run extraction end-to-end:** Open [`SEC_8K_Colab.ipynb`](SEC_8K_Colab.ipynb) in Colab. You will need your own OpenAI API key (entered via hidden prompt, never stored in the notebook) and a contact email for SEC requests. Default scope is 200 filings; a fresh run will not reproduce the exact recorded numbers because model output varies, and new runs require fresh review.
+3. **Re-run extraction end-to-end:** Open [`SEC_8K_Colab.ipynb`](SEC_8K_Colab.ipynb) in Colab with the matching checkout’s `src/sec8k_qa/` under the working directory. Restart the runtime after changing source revisions. You will need your own OpenAI API key (entered via hidden prompt, never stored in the notebook) and a contact email for SEC requests. Default scope is 200 filings; a fresh run will not reproduce the exact recorded numbers because model output varies, and new runs require fresh review.
+
+### Checkpoints and exports
+
+Section 6 writes `sec_product_output/runs/<experiment_id>/manifest.json`. The ID hashes canonical JSON containing the model, SHA-256 of the full system prompt, validation source hash, launch pattern and flags, brand list, schema version and ordered filing metadata after applying `RUN_LIMIT`. Changing the selection starts a separate run even for overlapping accessions. Keep the run directory to resume across sessions. Legacy flat files remain untouched and cannot be reused automatically.
+
+Section 7 reads only selected, successful checkpoints whose identity and content checksum match. Missing or invalid records are excluded and retried on the next processing pass. Compare `successful_filings` with `selected_filings` before interpreting partial exports. The ZIP contains the manifest, verified records, summary and tables. Error logs stay in the run directory. The SEC cache is shared across runs. The ID does not pin upstream documents or model weights.
+
+Run `python -m pytest -q tests/test_checkpoints.py` to exercise resume and ZIP isolation offline. Running the actual notebook incurs API costs.
 
 ## Related projects
 
